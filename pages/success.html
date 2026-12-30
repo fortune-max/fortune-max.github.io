@@ -47,7 +47,9 @@
       const amountWon = urlParams.get("amount") || 0;
 
       const amountMsg = document.querySelector("#amount");
-      amountMsg.innerHTML = htmlCurrencyCode + amountWon;
+      amountMsg.innerHTML = htmlCurrencyCode + Number(amountWon).toLocaleString();
+      if (urlParams.get("pending"))
+        document.querySelector(".response-msg").insertAdjacentHTML("beforeend", "<br /><small>Your airtime is on its way, it can take a few minutes</small>");
     </script>
   </body>
 </html>

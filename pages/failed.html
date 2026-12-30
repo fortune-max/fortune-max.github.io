@@ -49,6 +49,14 @@
         errorMsg.innerHTML = "Sorry you have already been credited";
       else if (error === 'exhausted')
         errorMsg.innerHTML = "Sorry, the giveaway amount has been exhausted";
+      else if (error === 'purchase_failed')
+        errorMsg.innerHTML = "The airtime purchase didn't go through. Your spot is still open, go back and try again";
+      else if (error === 'unconfirmed')
+        errorMsg.innerHTML = "We couldn't confirm your airtime. Don't retry, message the admin and it will be sorted";
+      else if (error === 'network_error')
+        errorMsg.innerHTML = "Couldn't reach the server. Check your connection, go back and try again";
+      else
+        errorMsg.innerHTML = "Something went wrong. Go back and try again";
     </script>
   </body>
 </html>
