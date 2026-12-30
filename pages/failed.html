@@ -5,6 +5,9 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Uh Oh!</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%81%3C/text%3E%3C/svg%3E" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Inter&amp;display=swap"
       rel="stylesheet"
@@ -29,11 +32,22 @@
         <h3 class="response-msg">
           <span id="error-msg"></span>
         </h3>
-        <img
-          src="/christmas-update/you-naughty.gif"
-          alt="naughty-gif"
-          width="50%"
-        />
+        <video
+          autoplay
+          loop
+          muted
+          playsinline
+          preload="auto"
+          width="256"
+          height="498"
+          poster="/christmas-update/you-naughty.jpg"
+          aria-label="You naughty naughty"
+          style="width: 50%; height: auto"
+        >
+          <source src="/christmas-update/you-naughty.mp4" type="video/mp4" />
+        </video>
+        <br />
+        <a class="back_link" href="/">&larr; Back to the giveaway</a>
       </div>
     </div>
     <script>
@@ -44,7 +58,7 @@
       if (error === 'not_started')
         errorMsg.innerHTML = "It's not yet time for the giveaway";
       else if (error === 'invalid_number')
-        errorMsg.innerHTML = "Sorry you need this number to be part of the group";
+        errorMsg.innerHTML = "This number isn't on the list. Either a different number of yours is the one registered, or you're not part of the group";
       else if (error === 'already_credited')
         errorMsg.innerHTML = "Sorry you have already been credited";
       else if (error === 'exhausted')

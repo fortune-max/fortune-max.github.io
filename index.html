@@ -5,6 +5,12 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Giveaway!</title>
+    <meta name="description" content="Group airtime giveaway" />
+    <meta name="theme-color" content="#630505" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%81%3C/text%3E%3C/svg%3E" />
+    <link rel="preconnect" href="https://giveaway-production-6436.up.railway.app" crossorigin />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Inter&amp;display=swap"
       rel="stylesheet"
@@ -24,34 +30,38 @@
     <div class="page_wrapper">
       <div class="wrap_row">
         <div class="wrap_box" id="wrap">
-            <div class="form_wrap">
+            <form class="form_wrap" id="claim" onsubmit="submitForm(); return false;" novalidate>
               <div class="box_title">GiveAway :)</div>
-              
-              <label for="">Phone number</label><br />
+
+              <label for="number">Phone number</label><br />
               <input
                 id="number"
-                type="text"
+                type="tel"
+                inputmode="tel"
+                autocomplete="tel"
+                placeholder="080..."
                 class="input_fld input_fld1"
                 name="number"
                 required
               /><br />
 
-              <label for="">Name</label><br />
+              <label for="handle">Name</label><br />
               <input
                 id="handle"
                 type="text"
+                autocomplete="nickname"
+                maxlength="40"
                 class="input_fld input_fld1"
                 name="handle"
                 required
               /><br />
 
               <input
-                type="button"
+                type="submit"
                 value="Collect my own"
                 class="input_btn"
-                onclick="submitForm()"
               /><br />
-            </div>
+            </form>
           <div class="box_2">
             <div class="pr_box">
               <div class="ch_box">Remaining Balance</div>
@@ -96,6 +106,7 @@
           return;
         }
 
+        saveDetails(number, handle);
         const btn = document.querySelector('.input_btn');
         const btnText = btn.value;
         submitting = true;
@@ -129,6 +140,18 @@
           btn.value = btnText;
         });
       }
+
+      // Remember what was typed, so nobody has to retype it when the giveaway opens
+      function saveDetails(number, handle) {
+        try { localStorage.setItem("giveaway_details", JSON.stringify({ number, handle })); } catch (e) {}
+      }
+      try {
+        const saved = JSON.parse(localStorage.getItem("giveaway_details") || "{}");
+        if (saved.number) document.getElementById("number").value = saved.number;
+        if (saved.handle) document.getElementById("handle").value = saved.handle;
+      } catch (e) {}
+      ["number", "handle"].forEach(id => document.getElementById(id).addEventListener("change", () =>
+        saveDetails(document.getElementById("number").value.trim(), document.getElementById("handle").value.trim())));
 
       let countdownStarted = false;
       function startCountdown(startTime) {

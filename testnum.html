@@ -1,7 +1,106 @@
-<form
-    action="https://giveaway-production-6436.up.railway.app/testnum"
-    method="get"
->
-    <input type="text" name="number" id="number" />
-    <input type="submit" value="Check if num OK" />
-</form>
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Check my number</title>
+    <meta name="theme-color" content="#630505" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%81%3C/text%3E%3C/svg%3E" />
+    <link rel="preconnect" href="https://giveaway-production-6436.up.railway.app" crossorigin />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="/christmas-update/christmas.css" />
+    <script src="/christmas-update/christmas.js" defer></script>
+  </head>
+
+  <body>
+    <div class="christmas-bg">
+      <div class="snow-base"></div>
+      <div class="snow-container"></div>
+    </div>
+
+    <div class="page_wrapper">
+      <div class="wrap_row">
+        <div class="wrap_box" id="wrap">
+          <!-- still works as a plain form if scripts are off -->
+          <form
+            class="form_wrap"
+            id="check"
+            action="https://giveaway-production-6436.up.railway.app/testnum"
+            method="get"
+          >
+            <div class="box_title">Is my number in?</div>
+
+            <label for="number">Phone number</label><br />
+            <input
+              id="number"
+              type="tel"
+              inputmode="tel"
+              autocomplete="tel"
+              placeholder="080..."
+              class="input_fld input_fld1"
+              name="number"
+              required
+            /><br />
+
+            <input type="submit" value="Check if num OK" class="input_btn" /><br />
+            <div id="result" class="result_msg" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </div>
+    <footer>
+      <div class="footer_wrap">
+        <ul>
+          <li><a href="/">Back to the giveaway</a></li>
+        </ul>
+      </div>
+    </footer>
+    <script>
+      const API = "https://giveaway-production-6436.up.railway.app";
+      const form = document.getElementById("check");
+      const result = document.getElementById("result");
+      const btn = form.querySelector(".input_btn");
+      let checking = false;
+
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const number = document.getElementById("number").value.trim();
+        if (!number || checking) return;
+        checking = true;
+        btn.disabled = true;
+        result.className = "result_msg";
+        result.textContent = "Checking...";
+
+        fetch(`${API}/testnum?number=${encodeURIComponent(number)}`)
+          .then(response => response.json())
+          .then(data => {
+            const message = data.message || "";
+            if (message.includes("NOT ok")) {
+              result.className = "result_msg bad";
+              result.textContent = "This number isn't on the list. Either a different number of yours is the one registered, or you're not part of the group.";
+            } else if (message.includes("is ok")) {
+              result.className = "result_msg ok";
+              result.textContent = "You're in! This number is good for the giveaway.";
+            } else {
+              result.className = "result_msg bad";
+              result.textContent = "Couldn't check right now, try again.";
+            }
+          })
+          .catch(() => {
+            result.className = "result_msg bad";
+            result.textContent = "Couldn't reach the server. Check your connection and try again.";
+          })
+          .finally(() => {
+            checking = false;
+            btn.disabled = false;
+          });
+      });
+    </script>
+  </body>
+</html>
